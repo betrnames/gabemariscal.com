@@ -3,11 +3,10 @@
 @custom-variant dark (&:is(.dark *));
 
 /* ─────────────────────────────────────────────
-   Gabe Mariscal — Creative Portfolio Tokens
-   Warm midnight + bone + electric chartreuse
+   Gabe Mariscal — Technical Support Engineer
+   Warm midnight + bone + restrained chartreuse
    ───────────────────────────────────────────── */
 
-/* Default = dark (current brand). html.light overrides for light mode. */
 :root,
 html.dark {
   color-scheme: dark;
@@ -22,23 +21,18 @@ html.dark {
   --secondary: #1a1a1f;
   --secondary-foreground: #f2f0eb;
   --muted: #16161a;
-  --muted-foreground: #8a8780;
+  --muted-foreground: #9a978f;
   --accent: #1c1c22;
   --accent-foreground: #c8f542;
   --destructive: #ff4d4d;
   --destructive-foreground: #ffffff;
-  --border: rgba(242, 240, 235, 0.08);
+  --border: rgba(242, 240, 235, 0.1);
   --input: #1a1a1f;
   --ring: #c8f542;
   --font-sans: "Outfit", ui-sans-serif, sans-serif;
-  --font-serif: "Instrument Serif", ui-serif, serif;
-  --font-display: "Syne", ui-sans-serif, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
   --radius: 0.75rem;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
-  --aurora-base: #08080a;
-  --noise-opacity: 0.035;
 }
 
 html.light {
@@ -49,7 +43,7 @@ html.light {
   --card-foreground: #121214;
   --popover: #ffffff;
   --popover-foreground: #121214;
-  --primary: #8fb820;
+  --primary: #6f9414;
   --primary-foreground: #0a0a0c;
   --secondary: #ebe8e1;
   --secondary-foreground: #121214;
@@ -59,11 +53,9 @@ html.light {
   --accent-foreground: #4a6a00;
   --destructive: #dc2626;
   --destructive-foreground: #ffffff;
-  --border: rgba(18, 18, 20, 0.1);
+  --border: rgba(18, 18, 20, 0.12);
   --input: #ebe8e1;
-  --ring: #8fb820;
-  --aurora-base: #f6f4ef;
-  --noise-opacity: 0.04;
+  --ring: #6f9414;
 }
 
 @theme inline {
@@ -87,8 +79,6 @@ html.light {
   --color-input: var(--input);
   --color-ring: var(--ring);
   --font-sans: var(--font-sans);
-  --font-serif: var(--font-serif);
-  --font-display: var(--font-display);
   --font-mono: var(--font-mono);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -119,86 +109,105 @@ html {
   color: var(--primary-foreground);
 }
 
-/* Custom cursor hide on touch devices handled in JS */
-
-/* ─── Noise grain overlay ─── */
-.noise::before {
-  content: "";
-  pointer-events: none;
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  opacity: var(--noise-opacity);
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-repeat: repeat;
-  background-size: 180px 180px;
+.site-wrap {
+  width: min(1120px, calc(100% - 2.5rem));
+  margin-inline: auto;
 }
 
-/* ─── Aurora mesh (pure CSS, no WebGL tax) ─── */
-.aurora {
+@media (min-width: 640px) {
+  .site-wrap {
+    width: min(1120px, calc(100% - 4rem));
+  }
+}
+
+.skip-link {
   position: absolute;
-  inset: 0;
-  overflow: hidden;
-  background: var(--aurora-base);
+  left: 1rem;
+  top: -3rem;
+  z-index: 80;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  padding: 0.5rem 0.85rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 600;
 }
 
-.aurora-blob {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(80px);
-  will-change: transform;
-  animation: aurora-drift 18s var(--ease-out-quart) infinite alternate;
+.skip-link:focus {
+  top: 0.75rem;
 }
 
-.aurora-blob-1 {
-  width: min(70vw, 720px);
-  height: min(70vw, 720px);
-  top: -15%;
-  left: -10%;
-  background: radial-gradient(circle, rgba(45, 90, 140, 0.55) 0%, transparent 70%);
-  animation-duration: 22s;
-}
-
-.aurora-blob-2 {
-  width: min(60vw, 560px);
-  height: min(60vw, 560px);
-  bottom: -10%;
-  right: -5%;
-  background: radial-gradient(circle, rgba(200, 245, 66, 0.12) 0%, transparent 70%);
-  animation-duration: 16s;
-  animation-delay: -4s;
-}
-
-.aurora-blob-3 {
-  width: min(50vw, 480px);
-  height: min(50vw, 480px);
-  top: 35%;
-  left: 40%;
-  background: radial-gradient(circle, rgba(80, 50, 140, 0.28) 0%, transparent 70%);
-  animation-duration: 20s;
-  animation-delay: -8s;
-}
-
-html.light .aurora-blob-1 {
-  background: radial-gradient(circle, rgba(100, 150, 200, 0.35) 0%, transparent 70%);
-}
-html.light .aurora-blob-2 {
-  background: radial-gradient(circle, rgba(143, 184, 32, 0.2) 0%, transparent 70%);
-}
-html.light .aurora-blob-3 {
-  background: radial-gradient(circle, rgba(160, 140, 200, 0.22) 0%, transparent 70%);
-}
-
-.aurora-vignette {
-  position: absolute;
-  inset: 0;
+.hero-grid {
   background:
-    radial-gradient(ellipse 80% 60% at 50% 40%, transparent 0%, var(--aurora-base) 75%),
-    linear-gradient(to bottom, transparent 60%, var(--aurora-base) 100%);
+    radial-gradient(ellipse 70% 50% at 10% 0%, rgba(200, 245, 66, 0.08), transparent 55%),
+    radial-gradient(ellipse 50% 40% at 90% 10%, rgba(80, 110, 160, 0.12), transparent 50%),
+    linear-gradient(to bottom, transparent, var(--background)),
+    repeating-linear-gradient(
+      to right,
+      transparent 0,
+      transparent 47px,
+      color-mix(in srgb, var(--foreground) 4%, transparent) 48px
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 47px,
+      color-mix(in srgb, var(--foreground) 4%, transparent) 48px
+    );
+  mask-image: linear-gradient(to bottom, black 0%, transparent 92%);
 }
 
-/* Theme toggle */
+html.light .hero-grid {
+  background:
+    radial-gradient(ellipse 70% 50% at 10% 0%, rgba(111, 148, 20, 0.1), transparent 55%),
+    radial-gradient(ellipse 50% 40% at 90% 10%, rgba(80, 110, 160, 0.08), transparent 50%),
+    linear-gradient(to bottom, transparent, var(--background)),
+    repeating-linear-gradient(
+      to right,
+      transparent 0,
+      transparent 47px,
+      color-mix(in srgb, var(--foreground) 5%, transparent) 48px
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 47px,
+      color-mix(in srgb, var(--foreground) 5%, transparent) 48px
+    );
+}
+
+.hero-name {
+  font-size: clamp(2.4rem, 1.4rem + 4.5vw, 4.5rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+.section-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin-bottom: 0.85rem;
+}
+
+.section-title {
+  font-size: clamp(1.7rem, 1.2rem + 1.8vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  max-width: 22ch;
+}
+
+.section-lead {
+  margin-top: 1rem;
+  max-width: 40rem;
+  color: var(--muted-foreground);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
 .theme-toggle {
   display: inline-flex;
   align-items: center;
@@ -224,102 +233,9 @@ html.light .aurora-blob-3 {
   outline-offset: 2px;
 }
 
-@keyframes aurora-drift {
-  0% {
-    transform: translate(0, 0) scale(1);
-  }
-  50% {
-    transform: translate(4%, -6%) scale(1.08);
-  }
-  100% {
-    transform: translate(-5%, 4%) scale(0.96);
-  }
-}
-
-/* ─── Display type ─── */
-.font-display {
-  font-family: var(--font-display);
-}
-
-.font-serif {
-  font-family: var(--font-serif);
-}
-
-/* ─── Hero title: fluid so “Mariscal.” never clips on mobile ─── */
-.hero-title {
-  /* Sized for longest line (“Mariscal.”) across 320px → desktop */
-  font-size: clamp(2rem, 0.35rem + 8.2vw, 9.5rem);
-  line-height: 0.94;
-  letter-spacing: -0.04em;
-  max-width: 100%;
-  min-width: 0;
-  /* Extra room so tight leading doesn’t crop Syne caps */
-  padding-block: 0.04em 0.08em;
-  overflow: visible;
-}
-
-.hero-title-line {
-  display: block;
-  max-width: 100%;
-  white-space: nowrap;
-  overflow: visible;
-}
-
-/* Very narrow phones (≤360px): scale a bit harder */
-@media (max-width: 360px) {
-  .hero-title {
-    font-size: clamp(1.85rem, 11.5vw, 2.75rem);
-    letter-spacing: -0.035em;
-    line-height: 0.96;
-  }
-}
-
-/* Short viewports: keep title + CTAs usable without crushing */
-@media (max-height: 700px) and (max-width: 768px) {
-  .hero-title {
-    font-size: clamp(1.9rem, 7.5vw, 3.5rem);
-  }
-}
-
-/* ─── Contact heading ─── */
-/*
-  Syne’s “g” ink extends past the CSS line box. Browsers clip that ink when
-  the heading (or an ancestor) is on a composited layer (opacity/transform).
-  Fix: plain HTML (no Reveal), roomy line-height, overflow-clip-margin.
-*/
-.contact-heading {
-  font-size: clamp(2.5rem, 8vw, 6.5rem);
-  letter-spacing: -0.03em;
-  line-height: 1.2;
-  margin: 0 0 2rem;
-  overflow: visible;
-  /* Extend paint past the border box so descenders aren’t sliced */
-  overflow-clip-margin: 1.5em;
-  contain: none;
-}
-
-.contact-heading-line {
-  display: block;
-  overflow: visible;
-  line-height: 1.2;
-}
-
-/* Second line carries the “g” — extra line-height + clip margin */
-.contact-heading-line--loud {
-  line-height: 1.35;
-  padding-bottom: 0.35em;
-  overflow: visible;
-  overflow-clip-margin: 1.5em;
-}
-
-/* ─── Reveal on scroll ─── */
 .reveal {
-  opacity: 0;
-  transform: translateY(36px);
-  overflow: visible;
-  transition:
-    opacity 0.9s var(--ease-out-expo),
-    transform 0.9s var(--ease-out-expo);
+  opacity: 1;
+  transform: none;
 }
 
 .reveal.is-visible {
@@ -327,302 +243,125 @@ html.light .aurora-blob-3 {
   transform: none;
 }
 
-.reveal-delay-1 {
-  transition-delay: 0.08s;
-}
-.reveal-delay-2 {
-  transition-delay: 0.16s;
-}
-.reveal-delay-3 {
-  transition-delay: 0.24s;
-}
-.reveal-delay-4 {
-  transition-delay: 0.32s;
-}
+.reveal-delay-1 { transition-delay: 0.06s; }
+.reveal-delay-2 { transition-delay: 0.12s; }
+.reveal-delay-3 { transition-delay: 0.18s; }
+.reveal-delay-4 { transition-delay: 0.24s; }
 
-/* ─── Hero entrance ─── */
 @keyframes hero-rise {
   from {
     opacity: 0;
-    transform: translateY(48px) scale(0.98);
+    transform: translateY(16px);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
   }
 }
 
 .hero-rise {
-  animation: hero-rise 1.1s var(--ease-out-expo) both;
+  animation: hero-rise 0.7s var(--ease-out-expo) both;
 }
 
-.hero-rise-1 {
-  animation-delay: 0.1s;
-}
-.hero-rise-2 {
-  animation-delay: 0.22s;
-}
-.hero-rise-3 {
-  animation-delay: 0.36s;
-}
-.hero-rise-4 {
-  animation-delay: 0.5s;
-}
+.hero-rise-1 { animation-delay: 0.05s; }
+.hero-rise-2 { animation-delay: 0.12s; }
+.hero-rise-3 { animation-delay: 0.2s; }
+.hero-rise-4 { animation-delay: 0.28s; }
 
-/* ─── Project name placeholder + hover slide ─── */
-.project-media {
-  overflow: hidden;
-  border-radius: var(--radius-xl);
-  background: var(--card);
-  border: 1px solid var(--border);
+.timeline-item {
   position: relative;
-  /* Scale type to the card, not the viewport */
-  container-type: inline-size;
-  container-name: project;
+  padding-left: 1.5rem;
+  padding-bottom: 1.25rem;
 }
 
-.project-placeholder {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  background:
-    radial-gradient(ellipse 80% 70% at 20% 30%, rgba(200, 245, 66, 0.06) 0%, transparent 55%),
-    radial-gradient(ellipse 60% 50% at 80% 80%, rgba(80, 90, 140, 0.12) 0%, transparent 50%),
-    var(--card);
+.timeline-item:last-child {
+  padding-bottom: 0;
 }
 
-/* Two stacked panels: name (default) → description (hover) */
-.project-panel {
+.timeline-item::before {
+  content: "";
   position: absolute;
-  inset: 0;
+  left: 0.28rem;
+  top: 0.85rem;
+  bottom: 0;
+  width: 1px;
+  background: var(--border);
+}
+
+.timeline-item:last-child::before {
+  display: none;
+}
+
+.timeline-marker {
+  position: absolute;
+  left: 0;
+  top: 0.7rem;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 9999px;
+  background: var(--primary);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 18%, transparent);
+}
+
+.timeline-card {
+  border: 1px solid var(--border);
+  background: var(--card);
+  border-radius: 1rem;
+  padding: 1.15rem 1.2rem 1.25rem;
+}
+
+.system-card {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 1.1rem;
+  background: var(--card);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+a.system-card:hover {
+  border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
+}
+
+.system-media {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--muted);
+  border-bottom: 1px solid var(--border);
+}
+
+.system-fallback {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
   justify-content: center;
-  padding: clamp(0.65rem, 4cqi, 1.75rem) clamp(0.65rem, 5cqi, 1.75rem);
-  text-align: center;
-  transition:
-    transform 0.65s var(--ease-out-expo),
-    opacity 0.45s ease;
-  will-change: transform;
+  padding: 1.5rem;
+  background:
+    radial-gradient(ellipse 70% 80% at 20% 20%, rgba(200, 245, 66, 0.1), transparent 55%),
+    var(--muted);
 }
 
-.project-panel-name {
-  transform: translateY(0);
-  opacity: 1;
-  width: 100%;
-  max-width: 100%;
-  align-items: center;
-}
-
-.project-panel-desc {
-  transform: translateY(28%);
-  opacity: 0;
-  pointer-events: none;
-  width: 100%;
-  max-width: 100%;
-  padding-inline: clamp(0.25rem, 2cqi, 0.75rem);
-}
-
-/* Hover only on the media frame — not the text column */
-.project-media:hover .project-panel-name,
-.project-media:focus-within .project-panel-name {
-  transform: translateY(-110%);
-  opacity: 0;
-  animation: panel-bounce-out 0.65s var(--ease-out-expo) both;
-}
-
-.project-media:hover .project-panel-desc,
-.project-media:focus-within .project-panel-desc {
-  transform: translateY(0);
-  opacity: 1;
-  pointer-events: auto;
-  animation: panel-bounce-in 0.7s var(--ease-out-expo) both;
-}
-
-@keyframes panel-bounce-in {
-  0% {
-    transform: translateY(40%);
-    opacity: 0;
-  }
-  55% {
-    transform: translateY(-6%);
-    opacity: 1;
-  }
-  75% {
-    transform: translateY(3%);
-  }
-  100% {
-    transform: translateY(0);
-    opacity: 1;
-  }
-}
-
-@keyframes panel-bounce-out {
-  0% {
-    transform: translateY(0);
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(-110%);
-    opacity: 0;
-  }
-}
-
-.project-placeholder-name {
-  font-family: var(--font-display);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1.05;
-  color: var(--foreground);
-  /* Scales with card width — stays legible, avoids mid-word wrap on mobile */
-  font-size: clamp(1.05rem, 6.2cqi + 0.35rem, 3.25rem);
-  max-width: min(100%, 92cqi);
-  width: max-content;
-  margin-inline: auto;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  word-break: normal;
-  overflow-wrap: normal;
-  hyphens: none;
-}
-
-/* If name is still too long for one line on tiny cards, allow a soft 2-line wrap */
-@container project (max-width: 280px) {
-  .project-placeholder-name {
-    white-space: normal;
-    width: 100%;
-    max-width: 100%;
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
-    text-overflow: ellipsis;
-    font-size: clamp(0.95rem, 8cqi, 1.35rem);
-    letter-spacing: -0.02em;
-  }
-}
-
-.project-placeholder-role {
-  margin-top: clamp(0.35rem, 1.5cqi, 0.85rem);
-  font-family: var(--font-mono);
-  font-size: clamp(0.5rem, 1.6cqi + 0.3rem, 0.7rem);
-  letter-spacing: clamp(0.06em, 0.4cqi, 0.18em);
-  text-transform: uppercase;
-  color: var(--muted-foreground);
-  max-width: min(100%, 90cqi);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  margin-inline: auto;
-}
-
-.project-placeholder-desc {
-  font-size: clamp(0.8rem, 2.4cqi + 0.45rem, 1.15rem);
-  line-height: 1.45;
-  color: var(--foreground);
-  max-width: min(28rem, 100%);
-  width: 100%;
-  opacity: 0.92;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 4;
-  line-clamp: 4;
-  overflow: hidden;
-}
-
-.project-placeholder-hint {
-  margin-top: clamp(0.5rem, 2cqi, 1rem);
-  font-family: var(--font-mono);
-  font-size: clamp(0.5rem, 1.4cqi + 0.3rem, 0.65rem);
-  letter-spacing: clamp(0.08em, 0.35cqi, 0.2em);
-  text-transform: uppercase;
-  color: var(--primary);
-  white-space: nowrap;
-}
-
-/* Compact type for “More work” grid cards */
-.project-media--sm .project-placeholder-name {
-  font-size: clamp(0.95rem, 5.5cqi + 0.25rem, 1.55rem);
-  letter-spacing: -0.02em;
-}
-
-.project-media--sm .project-placeholder-role {
-  margin-top: clamp(0.3rem, 1.2cqi, 0.5rem);
-  font-size: clamp(0.45rem, 1.4cqi + 0.25rem, 0.6rem);
-  letter-spacing: clamp(0.05em, 0.3cqi, 0.14em);
-}
-
-.project-media--sm .project-placeholder-desc {
-  font-size: clamp(0.72rem, 2.2cqi + 0.35rem, 0.9rem);
-  line-height: 1.4;
-  max-width: 100%;
-  -webkit-line-clamp: 3;
-  line-clamp: 3;
-}
-
-.project-media--sm .project-placeholder-hint {
-  margin-top: clamp(0.4rem, 1.5cqi, 0.65rem);
-  font-size: clamp(0.45rem, 1.2cqi + 0.25rem, 0.55rem);
-}
-
-.project-media--sm .project-panel {
-  padding: clamp(0.55rem, 3.5cqi, 1rem) clamp(0.55rem, 4cqi, 1.15rem);
-}
-
-/* Phone: keep tags from crowding the name */
-@media (max-width: 640px) {
-  .project-placeholder-name {
-    font-size: clamp(1rem, 5.5vw, 1.85rem);
-  }
-
-  .project-media--sm .project-placeholder-name {
-    font-size: clamp(0.9rem, 4.5vw, 1.35rem);
-  }
-
-  .project-placeholder-role {
-    letter-spacing: 0.08em;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .project-panel,
-  .project-media:hover .project-panel-name,
-  .project-media:hover .project-panel-desc {
-    animation: none !important;
-    transition: opacity 0.2s ease;
-  }
-  .project-media:hover .project-panel-name {
-    transform: none;
-    opacity: 0;
-  }
-  .project-media:hover .project-panel-desc {
-    transform: none;
-    opacity: 1;
-  }
-}
-
-/* ─── Magnetic link underline ─── */
 .link-underline {
   background-image: linear-gradient(currentColor, currentColor);
   background-position: 0 100%;
   background-repeat: no-repeat;
   background-size: 0% 1px;
-  transition: background-size 0.4s var(--ease-out-expo);
+  transition: background-size 0.3s var(--ease-out-expo);
 }
 
 .link-underline:hover {
   background-size: 100% 1px;
 }
 
-/* ─── Available pulse ─── */
 @keyframes pulse-dot {
   0%,
   100% {
     opacity: 1;
-    box-shadow: 0 0 0 0 rgba(200, 245, 66, 0.5);
+    box-shadow: 0 0 0 0 rgba(200, 245, 66, 0.45);
   }
   50% {
     opacity: 0.85;
@@ -634,7 +373,6 @@ html.light .aurora-blob-3 {
   animation: pulse-dot 2.4s ease-in-out infinite;
 }
 
-/* ─── Scroll progress ─── */
 .scroll-progress {
   position: fixed;
   top: 0;
@@ -648,31 +386,12 @@ html.light .aurora-blob-3 {
   pointer-events: none;
 }
 
-/* ─── Marquee ─── */
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
+section[id] {
+  scroll-margin-top: 5rem;
 }
 
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee 40s linear infinite;
-}
-
-.marquee-track:hover {
-  animation-play-state: paused;
-}
-
-/* ─── Reduced motion ─── */
 @media (prefers-reduced-motion: reduce) {
-  .aurora-blob,
   .hero-rise,
-  .marquee-track,
   .pulse-dot {
     animation: none !important;
   }

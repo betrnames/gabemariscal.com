@@ -1,6 +1,6 @@
 # gabemariscal.com
 
-**Personal portfolio** — designer/builder site showcasing shipped products (Vox, LivingWage, x402dir, Chanclazo, DEFCON.si, and more).
+**Professional site** for Gabe Mariscal — Technical Support Engineer & Systems Builder.
 
 **Live:** [gabemariscal.com](https://gabemariscal.com)
 
@@ -8,21 +8,17 @@
 
 ## What it is
 
-- Portfolio homepage with project cards  
-- Project thumbnails under `public/projects/`  
-- Vite + React + TypeScript  
+- Recruiter-facing homepage with strengths, experience, and live technical systems
+- Project thumbnails under `public/projects/`
+- Vite + React + TypeScript
 
-## Project previews (in-repo)
+## Live systems (in-repo)
 
-| Project | Thumbnail |
-|---------|-----------|
-| Vox.chat | ![vox](public/projects/vox-chat.png) |
-| LivingWage.now | ![lw](public/projects/livingwage.png) |
-| x402dir | ![x402](public/projects/x402dir.png) |
-| Chanclazo | ![chanclazo](public/projects/chanclazo.png) |
-| DEFCON.si | ![defcon](public/projects/defcon.png) |
-| AdFuel | ![adfuel](public/projects/adfuel.png) |
-| Turlock Chiro | ![chiro](public/projects/turlock-chiro.png) |
+| System | Thumbnail |
+|--------|-----------|
+| vox.chat | ![vox](public/projects/vox-chat.png) |
+| deposit.now | ![deposit](public/projects/deposit.png) |
+| x402dir.com | ![x402](public/projects/x402dir.png) |
 
 ## Stack
 
