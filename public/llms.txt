@@ -1,30 +1,40 @@
 # Gabe Mariscal
 
-> Creative designer and developer based in California's Central Valley. Builds premium websites, AI tools, and brands.
+> Technical Support Engineer and systems builder in Turlock, California. Remote, Pacific Time. Seeking full-time remote U.S. Technical Support Engineer and ERP, logistics, or operations software support roles.
 
 ## What this is
-Personal portfolio and professional site for Gabe Mariscal — a designer-developer who ships end-to-end: brand identity, UI/UX, frontend engineering, and deployment. Specializes in React, TypeScript, Next.js, and Tailwind CSS. Runs BetrNames, a domain investment portfolio.
+Personal professional site for Gabe Mariscal — Technical Support Engineer & Systems Builder. Background includes root-cause troubleshooting, API and connectivity diagnostics, customer onboarding and technical documentation, VoIP and MSP ticket resolution (Allworx, Avaya, ConnectWise), enterprise ERP and floor operations leadership (Oracle JD Edwards), and full-stack AI and web systems.
 
-## Services
-- Web design and development (React, Next.js, Tailwind)
-- Brand identity and visual systems
-- AI-powered tools and applications
-- Domain strategy and acquisition
+## Strengths
+- Root-cause troubleshooting
+- API and connectivity diagnostics
+- Customer onboarding and technical documentation
+- VoIP and MSP ticket resolution (Allworx, Avaya, ConnectWise)
+- Enterprise ERP and floor operations leadership (Oracle JD Edwards)
+- Full-stack AI and web systems (TypeScript, React, Next.js, Node.js, REST APIs, Cloudflare Workers, Vercel, Git/GitHub, CI/CD)
 
-## Featured projects
-- https://deposit.now — x402 AI-agent deposit API on Base
-- https://livingwage.now — living wage calculator with state/county data
-- https://adfuel.ai — AI ad agency
-- https://vox.chat — AI voice chat platform
-- https://betrnames.com — domain portfolio marketplace
-- https://turlockchiropractor.com — local chiropractor directory
+## Experience
+- Sterilizer Lead Operator — Sensient (April 2023 – Present): Production and warehouse floor leadership using Oracle JD Edwards (JDE) ERP daily for workflows, inventory/order records, and bottleneck resolution.
+- Technical Support Engineer & Full-Stack Developer — Independent (2023 – Present, Remote): Built, deployed, and supported live web, API, and voice applications.
+- VoIP & Technical Support Technician — Wilson Technologies (2020 – 2021, Modesto, CA): Commercial Allworx and Avaya VoIP installations, voice/network diagnostics, structured cabling, customer documentation.
+- IT Support Technician — Adtech IT Solutions (2016 – 2017, Ceres, CA): ConnectWise ticket lifecycle, network/VoIP/workstation/website troubleshooting, hardware rollouts.
+- Background: U.S. Army leadership experience.
+
+## Live technical systems
+- https://vox.chat — AI voice-agent platform for service businesses (interactive demos, onboarding, call/integration troubleshooting, post-launch support).
+- https://deposit.now — HTTP 402 (x402) USDC agent funding rail on Base and Solana (wallet funding, child provisioning, async forwarding receipts, status tracking).
+- https://x402dir.com — x402 Facilitator Directory (full-stack web app with real-time protocol data).
+- Multi-Agent AI Operations & Media Automation — Coordinated multi-agent AI workflow routing and automated xAI API + ffmpeg media pipeline.
 
 ## Key pages
-- https://gabemariscal.com/ — portfolio homepage
-- https://gabemariscal.com/#work — featured work
-- https://gabemariscal.com/#services — services offered
-- https://gabemariscal.com/#about — background and approach
-- https://gabemariscal.com/#contact — get in touch
+- https://gabemariscal.com/ — professional homepage
+- https://gabemariscal.com/#strengths — core strengths
+- https://gabemariscal.com/#experience — experience snapshot
+- https://gabemariscal.com/#systems — live technical systems
+- https://gabemariscal.com/#about — background
+- https://gabemariscal.com/#contact — contact
 
 ## Contact
-- contact@gabemariscal.com
+- Email: contact@gabemariscal.com
+- GitHub: https://github.com/betrnames
+- LinkedIn: https://www.linkedin.com/in/gabe-mariscal

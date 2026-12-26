@@ -100,7 +100,7 @@ async function generateFavicons() {
   const manifest = {
     name: 'Gabe Mariscal',
     short_name: 'Gabe',
-    description: 'Creative designer & developer portfolio',
+    description: 'Technical Support Engineer and systems builder',
     start_url: '/',
     display: 'standalone',
     background_color: BG,
@@ -172,7 +172,7 @@ async function generateOgImage() {
 
   <text x="${W / 2}" y="118" text-anchor="middle"
     font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
-    font-size="17" letter-spacing="0.35em" fill="${GREEN}">PORTFOLIO</text>
+    font-size="16" letter-spacing="0.22em" fill="${GREEN}">TECHNICAL SUPPORT ENGINEER</text>
 
   <path fill="${BONE}" d="${gabe.d}"/>
   <g transform="translate(${shift} 0)">
@@ -182,7 +182,7 @@ async function generateOgImage() {
 
   <text x="${W / 2}" y="500" text-anchor="middle"
     font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
-    font-size="22" letter-spacing="0.08em" fill="${MUTED}">Design that codes. Code that converts.</text>
+    font-size="20" letter-spacing="0.06em" fill="${MUTED}">Systems builder · Remote, Pacific Time</text>
 
   <text x="${W / 2}" y="560" text-anchor="middle"
     font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
