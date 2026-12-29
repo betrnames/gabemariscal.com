@@ -54,15 +54,6 @@ const systems: System[] = [
     tags: ['API', 'x402', 'Payments'],
   },
   {
-    name: 'x402dir.com',
-    role: 'Full-stack directory',
-    desc: 'x402 Facilitator Directory — a full-stack web app with real-time protocol data for comparing facilitators, fees, and chains.',
-    url: 'https://x402dir.com',
-    image: '/projects/x402dir.png',
-    imageAlt: 'x402dir.com facilitator directory homepage',
-    tags: ['Full stack', 'Real-time data', 'Web app'],
-  },
-  {
     name: 'Multi-Agent AI Operations & Media Automation',
     role: 'Internal operations system',
     desc: 'Coordinated multi-agent AI workflow routing and an automated xAI API plus ffmpeg media pipeline for operations and media production.',
