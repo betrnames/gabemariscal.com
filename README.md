@@ -18,7 +18,6 @@
 |--------|-----------|
 | vox.chat | ![vox](public/projects/vox-chat.png) |
 | deposit.now | ![deposit](public/projects/deposit.png) |
-| x402dir.com | ![x402](public/projects/x402dir.png) |
 
 ## Stack
 

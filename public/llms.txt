@@ -23,7 +23,6 @@ Personal professional site for Gabe Mariscal — Technical Support Engineer & Sy
 ## Live technical systems
 - https://vox.chat — AI voice-agent platform for service businesses (interactive demos, onboarding, call/integration troubleshooting, post-launch support).
 - https://deposit.now — HTTP 402 (x402) USDC agent funding rail on Base and Solana (wallet funding, child provisioning, async forwarding receipts, status tracking).
-- https://x402dir.com — x402 Facilitator Directory (full-stack web app with real-time protocol data).
 - Multi-Agent AI Operations & Media Automation — Coordinated multi-agent AI workflow routing and automated xAI API + ffmpeg media pipeline.
 
 ## Key pages
